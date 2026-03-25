@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AuthLibrary/AuthLibrary.csproj" />
+  <Project Path="ConsoleTesting/ConsoleTesting.csproj" Id="d77e1a9c-1280-4dc4-a0a4-d0c000d28924" />
+  <Project Path="MenuLibrary/MenuLibrary.csproj" />
+  <Project Path="sem4laba3/WPF_Implicit.csproj" />
+</Solution>
