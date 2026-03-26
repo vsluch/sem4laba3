@@ -8,17 +8,31 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using MenuLibrary;
+using AuthLibrary;
 
-namespace sem4laba3
-{
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
+
+namespace WPF_Implicit
+{ 
     public partial class MainWindow : Window
     {
-        public MainWindow()
+        private User _currentUser;
+
+        public MainWindow(User user)
         {
-            InitializeComponent();
+            try
+            {
+                InitializeComponent();
+                //_currentUser = user;
+                //BuildMenu();
+                //MessageBox.Show("Главное окно создано, сейчас будет показано");
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show($"Ошибка: {ex.Message}");
+                throw;
+            }
         }
+
     }
 }

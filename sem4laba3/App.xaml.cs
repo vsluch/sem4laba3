@@ -2,13 +2,25 @@
 using System.Data;
 using System.Windows;
 
-namespace sem4laba3
+namespace WPF_Implicit
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
     public partial class App : Application
     {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+
+            var login = new LoginWindow();
+            if(login.ShowDialog() == true)
+            {
+                var mainWindow = new MainWindow(login.CurrentUser);
+                mainWindow.Show();
+            }
+            else
+            {
+                Shutdown();
+            }
+        }
     }
 
 }

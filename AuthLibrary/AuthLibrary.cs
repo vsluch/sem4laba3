@@ -12,6 +12,16 @@
             Password = password;
             AccessRights = new Dictionary<string, int>();
         }
+
+
+        public int GetStatus(string item_name)
+        {
+            if (AccessRights.TryGetValue(item_name, out int status))
+            {
+                return status;
+            }
+            return 0;
+        }
     }
 
 
@@ -63,8 +73,8 @@
 
                     if(firstSpace != -1 && lastSpace != -1 && firstSpace == lastSpace) // должен быть всего 1 пробел
                     {
-                        cur_name = line.Substring(1, firstSpace);
-                        cur_passwd = line.Substring(firstSpace + 1);
+                        cur_name = line.Substring(1, firstSpace - 1).Trim();    // трим удаляет пробелы, тыбуляции, переводы строк
+                        cur_passwd = line.Substring(firstSpace + 1).Trim();
                     }
                     else
                         throw new FormatException($"Некорректная строка в файле {users_filename}: {line}");
@@ -82,9 +92,9 @@
                     if (lastSpace == -1)
                         throw new FormatException($"Некорректная строка в файле {users_filename}: {line}");
 
-                    string item_name = line.Substring(0, lastSpace);
+                    string item_name = line.Substring(0, lastSpace).Trim();
                     int item_status = 0;
-                    string item_status_str = line.Substring(lastSpace + 1);
+                    string item_status_str = line.Substring(lastSpace + 1).Trim();
                     if(!int.TryParse(item_status_str, out item_status))
                         throw new FormatException($"Некорректная строка в файле {users_filename}: {line}");
                     if (item_status != 1 && item_status != 2)   // по умолчанию 0 (виден и доступен)

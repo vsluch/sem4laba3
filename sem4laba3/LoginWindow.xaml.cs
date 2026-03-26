@@ -31,8 +31,10 @@ namespace WPF_Implicit
             string password = txtPassword.Password;
 
             Authorization authorization = new Authorization();
-            if(authorization.Autentificate(username, password) != null)
+            User user = authorization.Autentificate(username, password);
+            if (user != null)
             {
+                CurrentUser = user;
                 DialogResult = true;
                 Close();
             }
