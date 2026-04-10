@@ -13,6 +13,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using System.Windows.Forms;
 using AuthLibrary;
 using Authorization = AuthLibrary.Authorization;
 
@@ -25,6 +26,11 @@ namespace WPF_Implicit
         public LoginWindow()
         {
             InitializeComponent();
+
+            var timer = new System.Windows.Threading.DispatcherTimer();
+            timer.Tick += (s, e) => UpdateStatus();
+            timer.Interval = TimeSpan.FromMilliseconds(200);
+            timer.Start();
         }
 
         private void BtnOk_Click(object sender, RoutedEventArgs e)
@@ -42,7 +48,7 @@ namespace WPF_Implicit
             }
             else
             {
-                txtError.Text = "Ошибка! Неверный логин или пароль";
+                
             }
         }
 
@@ -51,6 +57,21 @@ namespace WPF_Implicit
         {
             DialogResult = false;
             Close();
+        }
+
+
+
+        private void UpdateStatus()
+        {
+            string capsStatus = Console.CapsLock ? "нажата" : "не нажата";
+
+            var currentLayout = InputLanguage.CurrentInputLanguage.Culture.TwoLetterISOLanguageName;
+            string langStatus = currentLayout.Equals("en", StringComparison.InvariantCultureIgnoreCase)
+                ? "английский" : "русский";
+
+            StatusLanguage.Text = $"Язык ввода {langStatus}";
+            StatusCaps.Text = $"Клавиша CapsLock {capsStatus}";
+
         }
     }
 }

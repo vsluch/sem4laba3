@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using MenuLibrary;
 using AuthLibrary;
+using MessageBox = System.Windows.MessageBox;
 
 namespace WPF_Implicit
 {
@@ -29,6 +30,11 @@ namespace WPF_Implicit
                 {
                     var menuItem = new System.Windows.Controls.MenuItem();
                     menuItem.Header = item.Title;
+
+                    if (!string.IsNullOrEmpty(item.MethodName))
+                    {
+                        menuItem.Click += (s, e) => ShowMessage(item.Title);
+                    }
 
                     AddSubItems(menuItem, item.Children);
                     ApplyRights(menuItem, item.Title);

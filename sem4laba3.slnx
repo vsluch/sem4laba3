@@ -2,5 +2,6 @@
   <Project Path="AuthLibrary/AuthLibrary.csproj" />
   <Project Path="ConsoleTesting/ConsoleTesting.csproj" Id="d77e1a9c-1280-4dc4-a0a4-d0c000d28924" />
   <Project Path="MenuLibrary/MenuLibrary.csproj" />
+  <Project Path="WPF_Explicit/WPF_Explicit.csproj" Id="72d82a35-f63b-4966-ae9b-c2814e2a5ed6" />
   <Project Path="WPF_Implicit/WPF_Implicit.csproj" Id="dc8570f6-0df1-45c4-9c5f-bccce8bd725f" />
 </Solution>
